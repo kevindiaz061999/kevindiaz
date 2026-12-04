@@ -1,9 +1,11 @@
-# App Rural — Plan de estructura (v0.2)
+# App Rural — Plan de estructura (v0.3)
 
 App para estudiantes/profesionales en su **año rural** de **Medicina, Enfermería y Odontología**.
 Mismo patrón técnico que *granja-conejos-diaz*: **PWA en Netlify + Supabase**, funciona sin internet y sincroniza cuando hay señal.
 
 ---
+
+> El catálogo completo de herramientas (≈180 + 120 escalas) está en [CATALOGO-HERRAMIENTAS.md](CATALOGO-HERRAMIENTAS.md).
 
 ## 1. Principios
 
@@ -149,14 +151,16 @@ Todas con RLS: `user_id = auth.uid()`; el docente lee solo resúmenes.
 
 | Fase | Entregable | Resultado |
 |---|---|---|
-| **1. Base** | Proyecto Netlify + Supabase, login, perfil y plaza rural, PWA instalable, motor offline + sync | La app abre sin internet y guarda |
-| **2. Mi día** | Pacientes, agenda, bitácora, producción mensual | Ya sirve en el día a día |
-| **3. Captación + alertas** | Embarazadas, niño sano, vacunación PAI, ECNT, tamizajes, push diario | El "aviso cuando no llega a su vacuna" |
-| **4. Generadores** | Informes, formularios, trámites, matrices, estadísticas PRAS, certificados | Lo que más tiempo les ahorra |
-| **5. Herramientas Medicina** | CIE-10, vademécum, dosis, AIEPI | |
-| **6. Herramientas Enfermería** | Goteo, signos vitales, cadena de frío | |
-| **7. Herramientas Odontología** | Odontograma, CPOD/IHOS, anestésicos | |
-| **8. Panel docente, biblioteca, mapa de plazas** | | |
+| **1. Base** | Netlify + Supabase, login, perfil y plaza, PWA instalable, motor offline + sync, diseño y menú | La app abre sin internet y guarda |
+| **2. Mi día + pacientes** | Ficha, agenda, bitácora, producción, countdown | Uso diario |
+| **3. Captación + alertas** | Embarazadas, niño sano, ECNT, tamizajes, vacunación con aviso de inasistencia, push | El gran diferenciador |
+| **4. Lo más usado** | CIE-10, dosis pediátricas, vademécum, AIEPI, rehidratación, recetas, certificados, 053, 010A | Igualar a la competencia en lo esencial |
+| **5. Generadores** | Informes, formularios, trámites, matrices, PRAS | |
+| **6. Calculadoras + escalas** | 22 calculadoras, +120 escalas guardadas en la ficha | |
+| **7. Obstetricia, pediatría, vacunas completas** | | |
+| **8. Enfermería + Odontología completas** | | |
+| **9. Urgencias rurales, epidemiología, fichas familiares, ASIS** | | |
+| **10. Aprendizaje, mi curso, panel docente, mapa de plazas** | | |
 
 ## 6. Pendiente de definir
 

@@ -1,4 +1,4 @@
-# App Rural — Plan de estructura (v0.3)
+# App Rural — Plan de estructura (v0.4)
 
 App para estudiantes/profesionales en su **año rural** de **Medicina, Enfermería y Odontología**.
 Mismo patrón técnico que *granja-conejos-diaz*: **PWA en Netlify + Supabase**, funciona sin internet y sincroniza cuando hay señal.
@@ -162,11 +162,33 @@ Todas con RLS: `user_id = auth.uid()`; el docente lee solo resúmenes.
 | **9. Urgencias rurales, epidemiología, fichas familiares, ASIS** | | |
 | **10. Aprendizaje, mi curso, panel docente, mapa de plazas** | | |
 
-## 6. Pendiente de definir
+## 6. Decisiones tomadas
 
-- ¿Qué es exactamente el **"sistema PELDI"**? (¿se refiere a otro sistema / programa del MSP?)
-- Nombre de la app y dominio
-- ¿App gratuita para tus estudiantes o con suscripción / código de acceso?
-- ¿Tú (docente) debes ver los pacientes de cada estudiante o solo sus cifras?
-- Contenido: ¿ya tienes los módulos del año rural (PDF/videos) para cargarlos?
-- Supabase gratis permite 2 proyectos activos: hoy está *granja-conejos* activo y uno pausado → se puede reutilizar/eliminar el pausado o pasar a plan Pro.
+### PELDI — Ecuador Libre de Desnutrición Infantil (módulo central)
+Seguimiento **nominal** (uno por uno, con nombre y cédula) de cada embarazada y cada niño menor de 2 años, desde la captación del embarazo hasta los 24 meses ("los 1.000 días").
+
+- **Embarazada:** captación temprana (<12 semanas), controles prenatales, suplementación hierro + ácido fólico, tamizaje de hemoglobina/anemia, consejería en lactancia y nutrición. Al registrar el parto, la ficha de la madre crea automáticamente la del bebé.
+- **Niño <2 años:** controles de crecimiento (peso, talla, longitud/edad, peso/talla, Hb), vacunas completas para la edad, suplementación (micronutrientes, hierro), lactancia materna exclusiva hasta 6 meses, consejería en alimentación complementaria, inscripción en el Registro Civil, agua segura en el hogar.
+- **Semáforo por paciente:** verde = paquete completo para su edad · amarillo = algo próximo a vencer · rojo = atrasado (genera alerta push y entra en la lista de visita domiciliaria).
+- **Panel PELDI:** cuántos niños/embarazadas tengo, % con paquete completo, quiénes están en rojo, desnutrición y anemia detectadas; exportable a matriz Excel para el distrito.
+- ⚠️ La lista exacta del paquete priorizado, las metas y el formato de la matriz se validan con el documento oficial vigente (MSP / Secretaría Técnica Ecuador Crece Sin Desnutrición) antes de programarlo. **Pedirle a Kevin la matriz que hoy les piden en el distrito.**
+
+### Acceso: solo estudiantes del curso RURAL (pago)
+- No hay registro abierto: el estudiante entra con un **código de acceso** que genera el docente (uno por estudiante, ligado a su correo y cohorte).
+- El cobro se hace por el curso (fuera de la app). Desde el panel el docente **activa, suspende o renueva** cada cuenta y define la fecha de vencimiento (ej. fin del año rural).
+- Cuenta vencida = la app entra en solo lectura y permite exportar sus datos (no se pierden pacientes).
+- Una sesión por estudiante con límite de dispositivos (ej. 2) para evitar que compartan la cuenta.
+
+### Panel del docente (admin)
+- **Uso:** estudiantes activos hoy/semana, herramientas más usadas, quién no entra hace X días, pacientes y producción registrada por estudiante (cifras, no datos identificables del paciente).
+- **Errores:** la app captura sola los errores (pantalla, dispositivo, versión) + botón "Reportar un problema" con captura y comentario. Bandeja de errores con estado: nuevo · en revisión · resuelto.
+- **Sugerencias:** botón "Quiero esta herramienta" para que los estudiantes pidan funciones.
+- **Actualizaciones:** número de versión visible; cuando se publica una versión nueva la app avisa "Hay una actualización" y se recarga. Notas de versión ("Qué hay de nuevo"). Posibilidad de encender/apagar herramientas por carrera o cohorte.
+- **Avisos:** enviar notificaciones push a todos, por carrera o por cohorte.
+- **Cuentas:** códigos de acceso, vencimientos, dispositivos.
+
+## 7. Pendiente de definir
+- Nombre de la app y dominio.
+- Supabase: qué hacer con el proyecto pausado (eliminar o pasar a plan Pro).
+- Matriz/formatos oficiales que pide el distrito (PELDI, producción, informe final).
+- Contenido del curso (PDF/videos) para la biblioteca.

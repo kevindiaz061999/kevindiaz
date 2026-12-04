@@ -19,7 +19,10 @@ Fuentes del contenido: guías y formularios oficiales del MSP Ecuador, CNMB, ENI
 | Countdown del rural | ✅ | Días, viernes y % completado |
 | Funciona sin internet | ⭐ | Todo se guarda en el celular y se sincroniza después |
 
-## 2. Pacientes y captación — 13
+## 2. Pacientes y captación — 14
+
+**⭐ PELDI (Ecuador Libre de Desnutrición Infantil):** seguimiento nominal embarazada → niño <2 años con semáforo de paquete completo, alertas, panel y matriz para el distrito. Ver detalle en PLAN-APP-RURAL.md §6.
+
 | Herramienta | | Detalle |
 |---|---|---|
 | Ficha de paciente | ⭐ | Datos, grupo prioritario, GPS de vivienda, historial completo |

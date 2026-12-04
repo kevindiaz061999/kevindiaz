@@ -27,9 +27,11 @@ button { font: inherit; cursor: pointer; }
 .portada { min-height: 100vh; position: relative; overflow: hidden; background: radial-gradient(1200px 600px at 80% -10%, #1e4976 0%, transparent 60%), linear-gradient(180deg, #0f2a4a, #0b1f38);
   color: #fff; display: flex; flex-direction: column; align-items: center; text-align: center; padding: max(2.5rem, env(safe-area-inset-top)) 1.5rem calc(2rem + var(--safe-b)); }
 .portada-brillo { position: absolute; inset: auto -30% -40% auto; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(20,184,166,.35), transparent 70%); pointer-events: none; }
-.portada-logo { border-radius: 28px; box-shadow: 0 12px 40px rgba(0,0,0,.35); margin-top: 1rem; }
+.portada-meducators { background: #fff; border-radius: 18px; padding: .6rem .9rem; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+.portada-meducators img { display: block; height: auto; }
+.portada-logo { border-radius: 26px; box-shadow: 0 12px 40px rgba(0,0,0,.35); margin-top: 1.4rem; }
 .portada-marca { letter-spacing: .35em; font-weight: 700; font-size: .78rem; color: var(--teal); margin: 1.4rem 0 0; }
-.portada h1 { font-size: 2.6rem; margin: .2rem 0 .3rem; font-weight: 800; }
+.portada h1 { font-size: 2.6rem; margin: .8rem 0 .3rem; font-weight: 800; }
 .portada-lema { color: #cbd5e1; margin: 0 0 1.2rem; font-size: 1.05rem; }
 .portada-carreras { display: flex; gap: .5rem; flex-wrap: wrap; justify-content: center; }
 .portada-carreras span { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15); padding: .35rem .75rem; border-radius: 99px; font-size: .85rem; }
@@ -39,7 +41,7 @@ button { font: inherit; cursor: pointer; }
 
 /* ── Acceso ── */
 .acceso { max-width: 420px; margin: 0 auto; padding: 1.2rem 1.25rem 3rem; text-align: center; }
-.acceso img { border-radius: 16px; margin-top: .5rem; }
+.acceso-logo { height: auto; margin-top: .5rem; }
 .acceso .form { text-align: left; }
 .acceso .sub { color: var(--muted); margin-top: -.5rem; }
 .acceso .pie { color: var(--muted); }
@@ -106,8 +108,8 @@ main { max-width: 720px; margin: 0 auto; padding: 1rem 1rem calc(var(--nav-h) + 
   padding: .7rem .9rem; display: flex; justify-content: space-between; align-items: center; gap: .8rem; box-shadow: 0 10px 30px rgba(0,0,0,.25); max-width: 520px; margin: 0 auto; }
 #update-banner[hidden] { display: none; }
 #toast { position: fixed; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 3.8rem); transform: translate(-50%, -150%); z-index: 50; background: var(--azul); color: #fff; padding: .7rem 1.1rem; border-radius: 12px;
-  font-size: .9rem; transition: transform .25s; max-width: 92vw; box-shadow: 0 8px 24px rgba(0,0,0,.2); }
-#toast.show { transform: translate(-50%, 0); }
+  font-size: .9rem; transition: transform .25s, opacity .25s; max-width: 92vw; box-shadow: 0 8px 24px rgba(0,0,0,.2); opacity: 0; visibility: hidden; pointer-events: none; }
+#toast.show { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
 #toast.error { background: var(--rojo); } #toast.aviso { background: var(--ambar); }
 
 /* ── Tarjetas y bloques ── */

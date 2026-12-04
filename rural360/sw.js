@@ -4,7 +4,7 @@ const CACHE = 'rural360-' + VERSION;
 const CORE = [
   '/', '/index.html', '/manifest.webmanifest', '/css/app.css',
   '/js/config.js', '/js/app.js', '/js/db.js', '/js/sync.js', '/js/catalog.js', '/js/ui.js', '/js/views.js', '/js/admin.js',
-  '/js/vendor/supabase.js', '/assets/logo.svg', '/assets/icons/icon-192.png', '/assets/icons/icon-512.png',
+  '/js/vendor/supabase.js', '/assets/logo.svg', '/assets/meducators.png', '/assets/icons/icon-192.png', '/assets/icons/icon-512.png',
 ];
 
 self.addEventListener('install', (e) => {

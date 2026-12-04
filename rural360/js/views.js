@@ -46,8 +46,8 @@ export function vistaPortada(root) {
   root.innerHTML = `
   <section class="portada">
     <div class="portada-brillo"></div>
-    <img class="portada-logo" src="/assets/logo.svg" alt="Rural360" width="120" height="120">
-    <p class="portada-marca">MEDUCATORS</p>
+    <div class="portada-meducators"><img src="/assets/meducators.png" alt="Meducators · Educación en salud del futuro" width="180"></div>
+    <img class="portada-logo" src="/assets/logo.svg" alt="" width="104" height="104">
     <h1>Rural360</h1>
     <p class="portada-lema">Tu año rural cubierto de principio a fin</p>
     <div class="portada-carreras">
@@ -71,7 +71,7 @@ export function vistaIngresar(root, ctx) {
   root.innerHTML = `
   <section class="acceso">
     <a href="#/portada" class="volver">← Volver</a>
-    <img src="/assets/logo.svg" alt="" width="64" height="64">
+    <img src="/assets/meducators.png" alt="Meducators" width="150" class="acceso-logo">
     <h1>Ingresar</h1>
     ${ctx.modoLocal ? `<p class="aviso">Modo de prueba: la base de datos aún no está conectada. Usa <b>“Tengo un código de acceso”</b> con el código de prueba.</p>` : ''}
     <form id="f" class="form">
@@ -102,7 +102,7 @@ export function vistaRegistro(root, ctx) {
   root.innerHTML = `
   <section class="acceso">
     <a href="#/portada" class="volver">← Volver</a>
-    <img src="/assets/logo.svg" alt="" width="64" height="64">
+    <img src="/assets/meducators.png" alt="Meducators" width="150" class="acceso-logo">
     <h1>Activa tu cuenta</h1>
     <p class="sub">Usa el código que te entregó Meducators al inscribirte en el curso RURAL.</p>
     ${ctx.modoLocal ? `<p class="aviso">Modo de prueba (sin base de datos): código <b>${esc(window.RURAL360_CONFIG.CODIGO_DEMO_LOCAL)}</b>. Los datos quedan solo en este dispositivo.</p>` : ''}

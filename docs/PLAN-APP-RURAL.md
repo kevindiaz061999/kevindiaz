@@ -1,4 +1,4 @@
-# App Rural — Plan de estructura (v0.1)
+# App Rural — Plan de estructura (v0.2)
 
 App para estudiantes/profesionales en su **año rural** de **Medicina, Enfermería y Odontología**.
 Mismo patrón técnico que *granja-conejos-diaz*: **PWA en Netlify + Supabase**, funciona sin internet y sincroniza cuando hay señal.
@@ -16,17 +16,51 @@ Mismo patrón técnico que *granja-conejos-diaz*: **PWA en Netlify + Supabase**,
 
 ## 2. Módulos
 
-### A. Núcleo (todas las carreras)
+### A. Núcleo (todas las carreras) — menú principal
+
+**Mi día**
 | Módulo | Qué hace |
 |---|---|
-| Registro / login | Cuenta con correo; perfil: carrera, unidad de salud, provincia, cohorte (ej. sept 2026–ago 2027) |
-| **Mis pacientes** | Ficha básica: nombres, cédula, fecha nac., sexo, comunidad, teléfono, grupo prioritario (embarazada, niño <5, adulto mayor, crónico, discapacidad) |
-| **Agenda de seguimiento** | Citas y controles por paciente, vista día/semana/mes, estados: pendiente · cumplido · no asistió |
-| **Alertas** | Push + bandeja: paciente que no llegó a su vacuna/control, controles próximos (3 días antes), embarazadas sin control >30 días, crónicos sin control |
-| Visitas domiciliarias / extramural | Registro de visita con ubicación GPS de la vivienda |
-| Mi rural | Fechas clave: inicio, informe final, vacaciones, contactos del distrito |
-| Biblioteca | Contenido del año rural por módulos (protocolos MSP, guías) |
-| Respaldo | Exportar a Excel/PDF mis pacientes y mi producción |
+| Agenda | Citas y controles por paciente, vista día/semana/mes, estados: pendiente · cumplido · no asistió |
+| Bitácora diaria | Registro rápido de lo hecho en el día (atenciones, extramural, charlas, reuniones, turnos) |
+| Producción mensual | Se calcula sola con la agenda + bitácora: atenciones por grupo, primeras/subsecuentes, extramurales |
+| **Alertas** ⭐ | Push + bandeja: paciente que no llegó a su vacuna/control, controles próximos (3 días antes), embarazadas sin control >30 días, crónicos sin control |
+
+**Captación y seguimiento** (cada paciente captado entra solo a la agenda y a las alertas)
+| Módulo | Qué hace |
+|---|---|
+| Mis pacientes | Ficha básica: nombres, cédula, fecha nac., sexo, comunidad, teléfono, grupo prioritario, ubicación GPS de la vivienda |
+| Embarazadas | Captación + control prenatal (FUM → FPP, semanas, riesgo, próximos controles y exámenes) |
+| Niño sano | Curvas OMS, hitos del desarrollo, próximo control |
+| Vacunación (PAI) ⭐ | Esquema por edad, próximas dosis calculadas, aviso de inasistencia |
+| ECNT | Hipertensos, diabéticos y otros crónicos: control mensual, metas (TA, glucosa), medicación |
+| Tamizajes | Neonatal, auditivo, visual, cáncer de cuello uterino/mama, etc., con fecha de resultado y seguimiento |
+| Visitas domiciliarias | Extramural / ficha familiar con riesgo |
+
+**Generadores** (llenan los datos solos desde la ficha y producción; salen en PDF/Word)
+| Módulo | Qué hace |
+|---|---|
+| Generador de informes | Informe mensual, trimestral y final del año rural |
+| Generador de formularios | Formularios MSP (008, 053, 024…), recetas |
+| Generador de trámites | Oficios, solicitudes de permiso/vacaciones, justificaciones |
+| Generador de matrices | Matrices de seguimiento por grupo (embarazadas, ECNT, niños, vacunas) en Excel |
+| Estadísticas / detector PRAS | Resumen para el PRAS y revisión de errores antes de subir |
+
+**Mis recursos**
+| Módulo | Qué hace |
+|---|---|
+| Estadísticas de atenciones | Gráficas de mi producción por mes, grupo y diagnóstico |
+| Buscador CIE-10 + CIE-10 obligatorios | Búsqueda, favoritos y lista de códigos de notificación obligatoria |
+| Certificados | Certificado médico, de reposo, de salud, odontológico |
+| Mapa de plazas | Plazas rurales por provincia/distrito con experiencias de otros estudiantes |
+| Biblioteca | Contenido del año rural por módulos (protocolos MSP, guías), por carrera |
+
+**Ajustes**
+| Módulo | Qué hace |
+|---|---|
+| Mi perfil | Nombre, carrera, cédula, registro (para que los generadores firmen solos) |
+| Mi plaza rural | Unidad de salud, distrito, zona, fechas de inicio/fin, contactos |
+| Respaldo | Estado de sincronización, exportar todo |
 
 ### B. Herramientas MEDICINA
 - Buscador CIE-10
@@ -61,6 +95,17 @@ Mismo patrón técnico que *granja-conejos-diaz*: **PWA en Netlify + Supabase**,
 ### E. Panel docente (para ti)
 - Ver a tus estudiantes, su producción (pacientes, controles, vacunas) y alertas pendientes — **sin** ver datos identificables del paciente si no hace falta
 - Publicar contenido/avisos a todos o por carrera
+
+
+### F. Frente a la competencia
+
+La otra app tiene: Mi día (agenda, bitácora, producción), Captación (embarazadas, niño sano, ECNT, tamizajes), 5 generadores, recursos (CIE-10, certificados, mapa de plazas) y ajustes. **Todo eso ya está cubierto arriba.** Lo que nos diferencia:
+
+1. **Tres carreras**, no solo medicina: enfermería y odontología tienen sus propias herramientas (vacunación, cadena de frío, odontograma…).
+2. **Funciona sin internet** y sincroniza: nada se pierde aunque el subcentro no tenga señal.
+3. **Avisos al celular** cuando un paciente no llega a su vacuna o control (la otra app registra; la nuestra avisa).
+4. **Todo conectado:** captar a un paciente alimenta agenda → alertas → producción → informes/matrices/PRAS, sin escribir dos veces.
+5. **Panel docente**: tú ves el avance de tus estudiantes.
 
 ---
 
@@ -104,14 +149,14 @@ Todas con RLS: `user_id = auth.uid()`; el docente lee solo resúmenes.
 
 | Fase | Entregable | Resultado |
 |---|---|---|
-| **1. Base** | Proyecto Netlify + Supabase, login, perfil con carrera, PWA instalable, motor offline + sync | La app abre sin internet y guarda |
-| **2. Pacientes + agenda** | Fichas, citas, estados, vista calendario | Ya sirve en el día a día |
-| **3. Alertas** | Vacunación PAI, inasistencias, push diario | El "aviso cuando no llega a su vacuna" |
-| **4. Herramientas Medicina** | CIE-10, dosis, AIEPI, prenatal, niño sano, recetas | |
-| **5. Herramientas Enfermería** | Goteo, signos vitales, cadena de frío | |
-| **6. Herramientas Odontología** | Odontograma, CPOD/IHOS, anestésicos | |
-| **7. Panel docente + biblioteca** | Seguimiento de estudiantes, contenido por módulos | |
-| **8. Exportes** | Excel/PDF de producción y pacientes | |
+| **1. Base** | Proyecto Netlify + Supabase, login, perfil y plaza rural, PWA instalable, motor offline + sync | La app abre sin internet y guarda |
+| **2. Mi día** | Pacientes, agenda, bitácora, producción mensual | Ya sirve en el día a día |
+| **3. Captación + alertas** | Embarazadas, niño sano, vacunación PAI, ECNT, tamizajes, push diario | El "aviso cuando no llega a su vacuna" |
+| **4. Generadores** | Informes, formularios, trámites, matrices, estadísticas PRAS, certificados | Lo que más tiempo les ahorra |
+| **5. Herramientas Medicina** | CIE-10, vademécum, dosis, AIEPI | |
+| **6. Herramientas Enfermería** | Goteo, signos vitales, cadena de frío | |
+| **7. Herramientas Odontología** | Odontograma, CPOD/IHOS, anestésicos | |
+| **8. Panel docente, biblioteca, mapa de plazas** | | |
 
 ## 6. Pendiente de definir
 
